@@ -4,19 +4,31 @@ import Pulse from './components/Pulse';
 import Compas from './components/Compas';
 import Actions from './components/Actions';
 import BpmDisplay from './components/BpmDisplay';
+import TapTempo from './components/TapTempo';
 const App = () => {
 
-  const [tempo, setTempo] = useState(120);
+  //estados
+  const [playing, setPlaying] = useState(false);
+  const [bpm, setBpm] = useState(120);
+  const [compas, setCompas] = useState("4/4");
+  const [currentBeat, setCurrentBeat] = useState(120);
+  const [lastTap, setLastTap] = useState(0);
+
+
+
   const min = 10;
   const max = 400;
   const step = 1;
+
+
+
   return (
     <div className='max-w-6xl bg-white mx-auto'>
       <div className="min-h-[100vh] flex justify-center px-6">
         <div className="mt-10">
           <h1 className='text-3xl md:text-6xl uppercase text-violet-500 font-bold text-center'>Metrónomo</h1>
           <div className="flex flex-col items-center">
-            <BpmDisplay tempo={tempo} />
+            <BpmDisplay bpm={bpm} />
             <Pulse />
             <input type="range"
               name="range"
@@ -24,7 +36,9 @@ const App = () => {
               min={min}
               max={max}
               step={step}
+              value={bpm}
               className='mt-5 w-full'
+              onInput={(e) => setBpm(e.target.value)}
             />
             <div className="flex justify-between w-full">
               <div className="">
@@ -72,10 +86,7 @@ const App = () => {
             </svg>}
             />
           </div>
-          <button type="button" className="w-full my-15 border-1 border-slate-400 h-12 flex justify-center items-center hover:cursor-pointer bg-violet-500 hover:bg-violet-600 rounded-md shadow-lg hover:text-white transition-colors duration-300">
-            <h3 className='uppercase text-white font-bold'>Tap Tempo</h3>
-          </button>
-
+          <TapTempo />
         </div>
       </div>
     </div>
@@ -83,3 +94,7 @@ const App = () => {
 }
 
 export default App
+
+
+
+
